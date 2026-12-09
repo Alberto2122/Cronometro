@@ -1,29 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/style.css">  <!-- Linkagem do CSS-->
-    <!-- Framework para conseguir icons para o CSS -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <title>Cronometro</title>
+    <meta name="description" content="Cronômetro em HTML, CSS e JavaScript com voltas e atalhos de teclado.">
+    <title>Cronômetro</title>
+    <!-- Fontes: Inter para a interface e IBM Plex Mono para os dígitos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones dos botões -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-    <!-- Main (tudo que está dentro é importante para o corpo)-->
-      <main>
-        <div class="cronometro"> <!-- Corresponde ao desenho do cronômetro 
-            como também dos números -->
-            <img src="./imagem/cronometro.png" alt="Cronometro">
-            <span>0.0</span>
-        </div>
-        <div class="botoes"> <!-- Corresponde aos botões play, pause e stop -->
-            <button id="btnStart"><i class='bx bx-play'></i></button>
-            <button id="btnPause" desibled><i class='bx bx-pause'></i></button>
-            <button id="btnClean"><i class='bx bx-stop' ></i></button>
-        </div>
-      </main>
+    <main class="cronometro-app">
+        <header class="cabecalho">
+            <h1>Cronômetro</h1>
+            <p class="subtitulo">Marque o tempo com precisão de décimos de segundo.</p>
+        </header>
 
-    <!-- Linkagem do javascript -->
+        <section class="visor" aria-label="Tempo decorrido">
+            <span id="display" class="display" role="timer">00:00.0</span>
+            <span id="status" class="status">Parado</span>
+        </section>
+
+        <div class="botoes">
+            <button id="btnStart" class="btn btn--primario" type="button"><i class="bx bx-play" aria-hidden="true"></i><span>Iniciar</span></button>
+            <button id="btnPause" class="btn btn--pausa" type="button" disabled><i class="bx bx-pause" aria-hidden="true"></i><span>Pausar</span></button>
+            <button id="btnLap" class="btn btn--secundario" type="button" disabled><i class="bx bx-flag" aria-hidden="true"></i><span>Voltar</span></button>
+            <button id="btnClean" class="btn btn--secundario btn--zerar" type="button" disabled><i class="bx bx-reset" aria-hidden="true"></i><span>Zerar</span></button>
+        </div>
+
+        <p class="atalhos">Atalhos: <kbd>Espaço</kbd> iniciar/pausar &middot; <kbd>L</kbd> volta &middot; <kbd>R</kbd> zerar</p>
+
+        <section class="voltas" aria-label="Voltas registradas">
+            <div class="voltas__cabecalho">
+                <h2>Voltas</h2>
+                <button id="btnClearLaps" class="btn-limpar" type="button" disabled>Limpar voltas</button>
+            </div>
+            <p id="lapsEmpty" class="voltas__vazio">Nenhuma volta registrada ainda.</p>
+            <ol id="lapsList" class="voltas__lista"></ol>
+        </section>
+
+        <footer class="rodape">Projeto de estudo &mdash; Desenvolvido por Alberto Silva Magalhães.</footer>
+    </main>
+
     <script src="./script.js"></script>
 </body>
 </html>

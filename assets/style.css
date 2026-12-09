@@ -1,65 +1,301 @@
+/* Paleta azul-marinho sóbria, herdada do projeto original */
+:root {
+    --bg: #0a0c21;
+    --surface: #12152f;
+    --surface-2: #1a1e42;
+    --border: #262b52;
+    --text: #eef1ff;
+    --muted: #9aa3c7;
+    --accent: #4f8cff;
+    --accent-hover: #3b7bff;
+    --amber: #f5a623;
+    --amber-text: #201600;
+    --danger: #f87171;
+}
 
-/* Estilazação da página inteira*/
-*{ 
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Estilazação do corpo do HTML*/
-body{ 
-    width: 100vw;
-    height: 100vh;
+body {
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0a0c21;
-    color: aliceblue
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Estilazação do Cronômetro e Botões*/
-.cronometro, .botoes{ 
+/* Cartão central */
+.cronometro-app {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 28px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Cabeçalho */
+.cabecalho {
+    text-align: center;
+}
+
+.cabecalho h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.subtitulo {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Visor: os dígitos são o visual */
+.visor {
+    margin: 28px 0 24px;
+    text-align: center;
+}
+
+.display {
+    display: block;
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(56px, 16vw, 88px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status--correndo {
+    color: #7ee2a8;
+    border-color: rgba(126, 226, 168, 0.45);
+}
+
+.status--pausado {
+    color: var(--amber);
+    border-color: rgba(245, 166, 35, 0.45);
+}
+
+/* Botões com ícone + rótulo */
+.botoes {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
 }
 
-/* Estilazação do Span dentro da div cronômetro*/
-span{ 
-    position: absolute;
-    font-size: 100px;
-    margin-top: 60px;
+.btn i {
+    font-size: 20px;
+    line-height: 1;
 }
 
-/* Estilazação da imagem dentro da div cronômetro*/
-img{ 
-    width: 70%;
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
 }
 
-/* Estilazação do botão dentro da div botões*/
-button{ 
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn--primario {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn--primario:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn--pausa {
+    background: var(--amber);
+    color: var(--amber-text);
+}
+
+.btn--secundario {
+    background: transparent;
+    border-color: var(--border);
+}
+
+.btn--secundario:hover:not(:disabled) {
+    background: var(--surface-2);
+}
+
+.btn--zerar {
+    color: var(--danger);
+    border-color: rgba(248, 113, 113, 0.4);
+}
+
+/* Atalhos de teclado */
+.atalhos {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.atalhos kbd {
+    padding: 2px 7px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Voltas */
+.voltas {
+    margin-top: 28px;
+}
+
+.voltas__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.voltas__cabecalho h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.btn-limpar {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
 }
 
-/* Estilazação do I dentro da div botões*/
-i{ 
-    font-size: 50px;
+.btn-limpar:hover:not(:disabled) {
+    background: rgba(248, 113, 113, 0.12);
 }
 
-/* Estilazação do botão #bntPause dentro da div botões*/
-#btnPause{ 
-    margin: 20px 20px;
+.btn-limpar:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
-/* responsividade*/
-@media(max-width: 420px){ 
-    span{ 
-        font-size: 60px;
-        margin-top: 40px;
+.voltas__vazio {
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.voltas__lista {
+    margin-top: 12px;
+    list-style: none;
+}
+
+.voltas__lista li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 14px;
+}
+
+.volta__numero {
+    font-weight: 700;
+}
+
+.volta__tempos {
+    display: flex;
+    gap: 16px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+}
+
+.volta__tempos span {
+    white-space: nowrap;
+}
+
+.volta__tempos small {
+    display: block;
+    color: var(--muted);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 11px;
+}
+
+/* Rodapé */
+.rodape {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .cronometro-app {
+        padding: 24px 18px 20px;
     }
 
-    i{ 
-        font-size: 40px;
+    .cabecalho h1 {
+        font-size: 25px;
     }
-    
+
+    .btn {
+        flex: 1 1 40%;
+        padding: 12px 10px;
+    }
+
+    .volta__tempos {
+        gap: 10px;
+    }
 }
