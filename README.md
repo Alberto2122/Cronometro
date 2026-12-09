@@ -5,9 +5,9 @@ Cronômetro em HTML, CSS e JavaScript, feito para estudar os conceitos das três
 ## Recursos
 
 - **Contagem precisa:** o tempo é medido com `performance.now()`, então não acumula erro a cada intervalo.
-- **Voltas:** o botão **Voltar** registra cada volta com o tempo da volta e o tempo total; a volta mais recente aparece no topo. O botão **Limpar voltas** esvazia a lista.
+- **Voltas:** o botão **Voltas** registra cada volta com o tempo da volta e o tempo total; a volta mais recente aparece no topo. O botão **Limpar voltas** esvazia a lista.
 - **Atalhos de teclado:** `Espaço` inicia/pausa, `L` registra uma volta e `R` zera o cronômetro.
-- **Botões com rótulo e estado:** Iniciar, Pausar, Voltar e Zerar mostram ícone e texto, e ficam desabilitados quando a ação não faz sentido (por exemplo, pausar antes de iniciar).
+- **Botões com rótulo e estado:** Iniciar, Pausar, Voltas e Zerar mostram ícone e texto, e ficam desabilitados quando a ação não faz sentido (por exemplo, pausar antes de iniciar).
 - **Responsivo:** layout centralizado que funciona no celular e no computador.
 
 ## Como abrir
